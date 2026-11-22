@@ -66,6 +66,18 @@
   "lon": 35.0372
  },
  {
+  "id": "kiryat-yam-yamit",
+  "water": "med",
+  "lat": 32.8544,
+  "lon": 35.0318
+ },
+ {
+  "id": "kiryat-haim",
+  "water": "med",
+  "lat": 32.8479,
+  "lon": 35.0273
+ },
+ {
   "id": "bat-galim",
   "water": "med",
   "lat": 32.8557,
@@ -282,6 +294,12 @@
   "lon": 34.7755
  },
  {
+  "id": "herzliya-acadia",
+  "water": "med",
+  "lat": 32.1759,
+  "lon": 34.7703
+ },
+ {
   "id": "herzliya-marina",
   "water": "med",
   "lat": 32.1695,
@@ -334,6 +352,12 @@
   "water": "med",
   "lat": 32.1045,
   "lon": 34.7435
+ },
+ {
+  "id": "tlv-nordau",
+  "water": "med",
+  "lat": 32.0983,
+  "lon": 34.7419
  },
  {
   "id": "tlv-hilton",
