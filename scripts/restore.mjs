@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 const dir = process.argv[2] ?? "site";
 const BASE = process.env.BASE ?? "https://israelelharar.github.io/fish-data";
-const FILES = ["accuracy.json", "sources.json", "marine.json", "gusts.json", "status.json"];
+const FILES = ["accuracy.json", "sources.json", "marine.json", "gusts.json", "longrange.json", "status.json"];
 mkdirSync(dir, { recursive: true });
 
 for (const f of FILES) {

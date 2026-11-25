@@ -110,8 +110,8 @@
  {
   "id": "haifa-carmel",
   "water": "med",
-  "lat": 32.79,
-  "lon": 34.9253
+  "lat": 32.8058,
+  "lon": 34.9254
  },
  {
   "id": "atlit-beach",
@@ -616,5 +616,233 @@
   "water": "eilat",
   "lat": 29.4935,
   "lon": 34.9259
+ },
+ {
+  "id": "betzet",
+  "water": "med",
+  "lat": 33.0805,
+  "lon": 35.0764
+ },
+ {
+  "id": "achziv-beach",
+  "water": "med",
+  "lat": 33.0441,
+  "lon": 35.0711
+ },
+ {
+  "id": "kiryat-yam-zevulun",
+  "water": "med",
+  "lat": 32.8614,
+  "lon": 35.0358
+ },
+ {
+  "id": "haifa-zanavot",
+  "water": "med",
+  "lat": 32.8377,
+  "lon": 35.0167
+ },
+ {
+  "id": "netanya-herzl",
+  "water": "med",
+  "lat": 32.3374,
+  "lon": 34.8197
+ },
+ {
+  "id": "netanya-elevator",
+  "water": "med",
+  "lat": 32.3351,
+  "lon": 34.8195
+ },
+ {
+  "id": "netanya-sironit",
+  "water": "med",
+  "lat": 32.3329,
+  "lon": 34.8184
+ },
+ {
+  "id": "herzliya-apollonia",
+  "water": "med",
+  "lat": 32.1998,
+  "lon": 34.7771
+ },
+ {
+  "id": "herzliya-yordei-yam",
+  "water": "med",
+  "lat": 32.1737,
+  "lon": 34.7693
+ },
+ {
+  "id": "tlv-metzitzim",
+  "water": "med",
+  "lat": 32.0994,
+  "lon": 34.742
+ },
+ {
+  "id": "tlv-dogs-hilton",
+  "water": "med",
+  "lat": 32.0968,
+  "lon": 34.7417
+ },
+ {
+  "id": "tlv-gordon",
+  "water": "med",
+  "lat": 32.0875,
+  "lon": 34.7384
+ },
+ {
+  "id": "tlv-bograshov",
+  "water": "med",
+  "lat": 32.0822,
+  "lon": 34.7367
+ },
+ {
+  "id": "batyam-jerusalem",
+  "water": "med",
+  "lat": 32.0308,
+  "lon": 34.711
+ },
+ {
+  "id": "batyam-kalderon",
+  "water": "med",
+  "lat": 32.0295,
+  "lon": 34.7107
+ },
+ {
+  "id": "batyam-sela-a",
+  "water": "med",
+  "lat": 32.0284,
+  "lon": 34.7103
+ },
+ {
+  "id": "batyam-boka",
+  "water": "med",
+  "lat": 32.0277,
+  "lon": 34.7099
+ },
+ {
+  "id": "batyam-sela-b",
+  "water": "med",
+  "lat": 32.0269,
+  "lon": 34.7098
+ },
+ {
+  "id": "batyam-sela-c",
+  "water": "med",
+  "lat": 32.0258,
+  "lon": 34.7095
+ },
+ {
+  "id": "batyam-dugma",
+  "water": "med",
+  "lat": 32.0222,
+  "lon": 34.709
+ },
+ {
+  "id": "batyam-riviera",
+  "water": "med",
+  "lat": 32.0182,
+  "lon": 34.7081
+ },
+ {
+  "id": "batyam-marina",
+  "water": "med",
+  "lat": 32.0161,
+  "lon": 34.7073
+ },
+ {
+  "id": "ashdod-mei-ami",
+  "water": "med",
+  "lat": 31.8208,
+  "lon": 34.6107
+ },
+ {
+  "id": "eilat-pearl",
+  "water": "eilat",
+  "lat": 29.535,
+  "lon": 34.955
+ },
+ {
+  "id": "eilat-neptune",
+  "water": "eilat",
+  "lat": 29.535,
+  "lon": 34.9562
+ },
+ {
+  "id": "eilat-moria",
+  "water": "eilat",
+  "lat": 29.5346,
+  "lon": 34.9579
+ },
+ {
+  "id": "eilat-tarshish",
+  "water": "eilat",
+  "lat": 29.5344,
+  "lon": 34.959
+ },
+ {
+  "id": "eilat-um-rashrash",
+  "water": "eilat",
+  "lat": 29.5344,
+  "lon": 34.9542
+ },
+ {
+  "id": "eilat-red-rock",
+  "water": "eilat",
+  "lat": 29.5337,
+  "lon": 34.9538
+ },
+ {
+  "id": "eilat-neviot",
+  "water": "eilat",
+  "lat": 29.5336,
+  "lon": 34.962
+ },
+ {
+  "id": "eilat-gold",
+  "water": "eilat",
+  "lat": 29.533,
+  "lon": 34.964
+ },
+ {
+  "id": "eilat-starfish",
+  "water": "eilat",
+  "lat": 29.5326,
+  "lon": 34.965
+ },
+ {
+  "id": "eilat-fishermen",
+  "water": "eilat",
+  "lat": 29.534,
+  "lon": 34.9618
+ },
+ {
+  "id": "eilat-seagulls",
+  "water": "eilat",
+  "lat": 29.532,
+  "lon": 34.9665
+ },
+ {
+  "id": "eilat-electric",
+  "water": "eilat",
+  "lat": 29.5287,
+  "lon": 34.9571
+ },
+ {
+  "id": "eilat-dolphin",
+  "water": "eilat",
+  "lat": 29.5189,
+  "lon": 34.951
+ },
+ {
+  "id": "eilat-village",
+  "water": "eilat",
+  "lat": 29.5118,
+  "lon": 34.9435
+ },
+ {
+  "id": "eilat-coral-beach",
+  "water": "eilat",
+  "lat": 29.5102,
+  "lon": 34.9428
  }
 ]

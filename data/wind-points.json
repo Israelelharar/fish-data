@@ -91,8 +91,8 @@
  },
  {
   "id": "haifa-carmel",
-  "lat": 32.79,
-  "lon": 34.955
+  "lat": 32.80585,
+  "lon": 34.95519
  },
  {
   "id": "atlit-beach",
@@ -628,5 +628,205 @@
   "id": "tzemach",
   "lat": 32.705,
   "lon": 35.585
+ },
+ {
+  "id": "betzet",
+  "lat": 33.08049,
+  "lon": 35.10619
+ },
+ {
+  "id": "achziv-beach",
+  "lat": 33.04414,
+  "lon": 35.10089
+ },
+ {
+  "id": "kiryat-yam-zevulun",
+  "lat": 32.84892,
+  "lon": 35.06158
+ },
+ {
+  "id": "haifa-zanavot",
+  "lat": 32.82409,
+  "lon": 35.04168
+ },
+ {
+  "id": "netanya-herzl",
+  "lat": 32.33092,
+  "lon": 34.84825
+ },
+ {
+  "id": "netanya-elevator",
+  "lat": 32.32861,
+  "lon": 34.84807
+ },
+ {
+  "id": "netanya-sironit",
+  "lat": 32.32647,
+  "lon": 34.84698
+ },
+ {
+  "id": "herzliya-apollonia",
+  "lat": 32.19334,
+  "lon": 34.80565
+ },
+ {
+  "id": "herzliya-yordei-yam",
+  "lat": 32.16596,
+  "lon": 34.79738
+ },
+ {
+  "id": "tlv-metzitzim",
+  "lat": 32.09418,
+  "lon": 34.77084
+ },
+ {
+  "id": "tlv-dogs-hilton",
+  "lat": 32.09163,
+  "lon": 34.77059
+ },
+ {
+  "id": "tlv-gordon",
+  "lat": 32.08315,
+  "lon": 34.76747
+ },
+ {
+  "id": "tlv-bograshov",
+  "lat": 32.07782,
+  "lon": 34.76574
+ },
+ {
+  "id": "batyam-jerusalem",
+  "lat": 32.02648,
+  "lon": 34.74004
+ },
+ {
+  "id": "batyam-kalderon",
+  "lat": 32.02513,
+  "lon": 34.73969
+ },
+ {
+  "id": "batyam-sela-a",
+  "lat": 32.02403,
+  "lon": 34.73929
+ },
+ {
+  "id": "batyam-boka",
+  "lat": 32.02333,
+  "lon": 34.73897
+ },
+ {
+  "id": "batyam-sela-b",
+  "lat": 32.02255,
+  "lon": 34.73884
+ },
+ {
+  "id": "batyam-sela-c",
+  "lat": 32.02141,
+  "lon": 34.7385
+ },
+ {
+  "id": "batyam-dugma",
+  "lat": 32.01788,
+  "lon": 34.73801
+ },
+ {
+  "id": "batyam-riviera",
+  "lat": 32.0139,
+  "lon": 34.7371
+ },
+ {
+  "id": "batyam-marina",
+  "lat": 32.01176,
+  "lon": 34.73631
+ },
+ {
+  "id": "ashdod-mei-ami",
+  "lat": 31.8122,
+  "lon": 34.63838
+ },
+ {
+  "id": "eilat-pearl",
+  "lat": 29.55002,
+  "lon": 34.95505
+ },
+ {
+  "id": "eilat-neptune",
+  "lat": 29.54996,
+  "lon": 34.95622
+ },
+ {
+  "id": "eilat-moria",
+  "lat": 29.54956,
+  "lon": 34.95787
+ },
+ {
+  "id": "eilat-tarshish",
+  "lat": 29.5494,
+  "lon": 34.95901
+ },
+ {
+  "id": "eilat-um-rashrash",
+  "lat": 29.54936,
+  "lon": 34.95422
+ },
+ {
+  "id": "eilat-red-rock",
+  "lat": 29.54872,
+  "lon": 34.95381
+ },
+ {
+  "id": "eilat-neviot",
+  "lat": 29.54864,
+  "lon": 34.96205
+ },
+ {
+  "id": "eilat-gold",
+  "lat": 29.54798,
+  "lon": 34.96401
+ },
+ {
+  "id": "eilat-starfish",
+  "lat": 29.54763,
+  "lon": 34.96497
+ },
+ {
+  "id": "eilat-fishermen",
+  "lat": 29.54703,
+  "lon": 34.95318
+ },
+ {
+  "id": "eilat-seagulls",
+  "lat": 29.54698,
+  "lon": 34.96653
+ },
+ {
+  "id": "eilat-electric",
+  "lat": 29.5417,
+  "lon": 34.9485
+ },
+ {
+  "id": "eilat-dolphin",
+  "lat": 29.52637,
+  "lon": 34.9361
+ },
+ {
+  "id": "eilat-village",
+  "lat": 29.51445,
+  "lon": 34.92657
+ },
+ {
+  "id": "eilat-coral-beach",
+  "lat": 29.51278,
+  "lon": 34.92586
+ },
+ {
+  "id": "kinneret-magdala",
+  "lat": 32.82404,
+  "lon": 35.51828
+ },
+ {
+  "id": "kinneret-bora-bora",
+  "lat": 32.80507,
+  "lon": 35.52899
  }
 ]

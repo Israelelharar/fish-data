@@ -12,6 +12,21 @@ const out = process.argv[2] ?? "out-data/accuracy.json";
 const prevUrl = process.argv[3];
 const UA = process.env.MET_USER_AGENT || "dayag-hacham/1.2 accuracy-check (github.com/Israelelharar/fish-data)";
 
+/** Israel local wall-clock time ("2026-07-01T10:40:00") -> UTC ms, correct in summer and winter. */
+function israelToUtc(local) {
+  const asUtc = Date.parse(local + "Z");
+  const offsetAt = (ms) => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jerusalem", hourCycle: "h23",
+      year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" })
+      .formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
+    return Date.parse(`${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}Z`) - ms;
+  };
+  const guess = asUtc - offsetAt(asUtc);
+  return asUtc - offsetAt(guess);
+}
+
+// Coastal IMS stations. The hourly file has no wind sensor for the Haifa and Eilat coast stations
+// (temperature only), so those two count for temperature but never for wind.
 const STATIONS = [
   ["ROSH HANIQRA", 33.077, 35.111], ["SHAVE ZIYYON", 32.984, 35.09], ["HAIFA REFINERIES", 32.806, 35.055],
   ["HADERA PORT", 32.473, 34.881], ["TEL AVIV COAST", 32.058, 34.759], ["ASHDOD PORT", 31.835, 34.645],
@@ -35,7 +50,7 @@ for (const [name, lat, lon] of STATIONS) {
   const r = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${lat}&lon=${lon}`, { headers: { "User-Agent": UA } });
   if (!r.ok) continue;
   const ts = (await r.json()).properties.timeseries;
-  const obsMs = Date.parse(o.t + "+02:00"); // approx (IMS local time); good enough to pick the nearest hour
+  const obsMs = israelToUtc(o.t); // IMS gives Israel local time (+02:00 winter, +03:00 summer)
   const f = ts.reduce((a, b) => (Math.abs(Date.parse(b.time) - obsMs) < Math.abs(Date.parse(a.time) - obsMs) ? b : a));
   const d = f.data.instant.details;
   rows.push({

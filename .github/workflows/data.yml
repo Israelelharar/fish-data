@@ -2,6 +2,7 @@
 #   rules.json     fishing rules with dates (the app picks up new seasons without an update)
 #   gusts.json     wind gusts: DWD ICON-EU (primary) + ECMWF open data (backup / extension)
 #   marine.json    waves / sea temperature from Copernicus Marine
+#   longrange.json rough outlook for days 7-15 (ECMWF open data, about twice a day)
 #   accuracy.json  daily check: forecast vs. real IMS station measurements
 #   sources.json   watchdog over the official sources (opens an issue if one changes)
 #   status.json    how every source did; alert issues open / close automatically
@@ -85,6 +86,17 @@ jobs:
           done
           exit 1
 
+      - name: Long-range outlook, days 7-15 (ECMWF; only when a newer run exists)
+        id: longrange
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          for i in 1 2; do
+            python scripts/longrange.py tmp/longrange.json "$BASE/longrange.json" && mv tmp/longrange.json site/longrange.json && rm -f tmp/longrange.err && exit 0
+            echo "attempt $i failed"; sleep 60
+          done
+          exit 1
+
       - name: Accuracy check (forecast vs IMS stations)
         id: accuracy
         continue-on-error: true
@@ -113,6 +125,7 @@ jobs:
           OUT_GUSTS: ${{ steps.gusts.outcome }}
           OUT_MARINE: ${{ steps.marine.outcome }}
           OUT_ACCURACY: ${{ steps.accuracy.outcome }}
+          OUT_LONGRANGE: ${{ steps.longrange.outcome }}
           OUT_SOURCES: ${{ steps.sources.outcome }}
         run: node scripts/status.mjs site/status.json
       - name: Health file
