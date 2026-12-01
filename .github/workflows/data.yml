@@ -1,6 +1,7 @@
 # Public data for the "דייג חכם" app. Process once, serve to everyone (free: public repo + GitHub Pages).
 #   rules.json     fishing rules with dates (the app picks up new seasons without an update)
 #   gusts.json     wind gusts: DWD ICON-EU (primary) + ECMWF open data (backup / extension)
+#   pressure.json  sea-level pressure over the past 18 h (ICON-EU), for the app's pressure trend
 #   marine.json    waves / sea temperature from Copernicus Marine
 #   longrange.json rough outlook for days 7-15 (ECMWF open data, about twice a day)
 #   accuracy.json  daily check: forecast vs. real IMS station measurements
@@ -70,6 +71,17 @@ jobs:
           done
           exit 1
 
+      - name: Pressure history, past 18 h (ICON-EU)
+        id: pressure
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          for i in 1 2; do
+            python scripts/pressure.py tmp/pressure.json && mv tmp/pressure.json site/pressure.json && exit 0
+            echo "attempt $i failed"; sleep 30
+          done
+          exit 1
+
       - name: Sea state (Copernicus Marine)
         id: marine
         if: steps.cop.outputs.on == 'true'
@@ -123,6 +135,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           OUT_GUSTS: ${{ steps.gusts.outcome }}
+          OUT_PRESSURE: ${{ steps.pressure.outcome }}
           OUT_MARINE: ${{ steps.marine.outcome }}
           OUT_ACCURACY: ${{ steps.accuracy.outcome }}
           OUT_LONGRANGE: ${{ steps.longrange.outcome }}

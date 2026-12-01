@@ -13,6 +13,7 @@ const now = new Date();
 
 const SOURCES = {
   gusts: { label: "משבי רוח (ICON-EU / ECMWF)", file: "gusts.json" },
+  pressure: { label: "היסטוריית לחץ ברומטרי, 18 שעות (ICON-EU)", file: "pressure.json" },
   longrange: { label: "תחזית רחוקה, ימים 7-15 (ECMWF)", file: "longrange.json" },
   marine: { label: "גלים וטמפרטורת מים (Copernicus)", file: "marine.json" },
   accuracy: { label: "בדיקת דיוק מול תחנות השירות המטאורולוגי", file: "accuracy.json" },
