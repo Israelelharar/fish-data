@@ -5,14 +5,13 @@ Why: the app's fish score reads the pressure trend over 12 hours, but the weathe
 starts at "now". Right after install (or after a day without opening the app) it had no past hours, so a
 barometer that fell all morning looked flat or rising. This file gives it the recent past.
 
-Source: DWD ICON-EU (6.5 km), parameter PMSL, the first steps of each 3-hourly run (closest to analysis).
+Source: DWD ICON-EU (6.5 km, native grid), parameter PMSL, the first steps of each 3-hourly run (closest to analysis).
 https://opendata.dwd.de - licence CC BY 4.0, credit "Deutscher Wetterdienst".
 The app shifts this series to meet its own forecast at the current hour, so the two sources never jump.
 
 Run:  pip install eccodes
       python scripts/pressure.py site/pressure.json
 """
-import bz2
 import json
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -21,11 +20,9 @@ from pathlib import Path
 
 import eccodes
 
-from gusts import exists, get, grid_index, log, points
+from gusts import exists, get, grid_index, icon_url, log, points
 
 PAST_HOURS = 18
-BASE = "https://opendata.dwd.de/weather/nwp/icon-eu/grib/{run:02d}/pmsl/"
-FILE = "icon-eu_europe_regular-lat-lon_single-level_{stamp}_{step:03d}_PMSL.grib2.bz2"
 
 
 def url_for(valid: datetime) -> str | None:
@@ -33,7 +30,7 @@ def url_for(valid: datetime) -> str | None:
     run = valid - timedelta(hours=valid.hour % 3)
     for _ in range(3):
         step = int((valid - run).total_seconds() // 3600)
-        u = BASE.format(run=run.hour) + FILE.format(stamp=run.strftime("%Y%m%d%H"), step=step)
+        u = icon_url("PMSL", run, step)
         if exists(u):
             return u
         run -= timedelta(hours=3)
@@ -64,11 +61,14 @@ def main(out_path: str):
         if not u:
             return valid, None
         try:
-            return valid, sample(bz2.decompress(get(u)), pts)
+            return valid, sample(get(u), pts)
         except Exception as e:  # noqa: BLE001
             log(f"{valid:%Y-%m-%d %H}Z failed: {e}")
             return valid, None
 
+    first = next((u for u in map(url_for, reversed(hours)) if u), None)
+    if first:  # build the grid index once, before the threads start
+        sample(get(first), pts)
     with ThreadPoolExecutor(6) as ex:
         rows = [r for r in ex.map(one, hours) if r[1] is not None]
     if len(rows) < 6:

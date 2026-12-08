@@ -12,7 +12,6 @@ DWD is down). If one source fails the other still publishes. Exit code 1 only if
 Run:  pip install eccodes ecmwf-opendata
       python scripts/gusts.py site/gusts.json [previous gusts.json URL]
 """
-import bz2
 import json
 import shutil
 import sys
@@ -24,13 +23,15 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import eccodes
+import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 HOURS = 168
-ICON_BASE = "https://opendata.dwd.de/weather/nwp/icon-eu/grib/{run:02d}/vmax_10m/"
-ICON_FILE = "icon-eu_europe_regular-lat-lon_single-level_{stamp}_{step:03d}_VMAX_10M.grib2.bz2"
+# Since December 2026 DWD publishes ICON-EU only here, on the model's native triangle grid (no more
+# regular lat/lon .bz2 files under weather/nwp/icon-eu/grib/). One file per parameter, run and step.
+ICON_V1 = "https://opendata.dwd.de/weather/nwp/v1/m/icon-eu/p/{param}/r/{run:%Y-%m-%dT%H}%3A00/s/PT{step:03d}H00M.grib2"
 ICON_STEPS = list(range(1, 79)) + list(range(81, 121, 3))
-UA = {"User-Agent": "fish-data/1.0 (+https://github.com/Israelelharar/fish-data)"}
+UA = {"User-Agent": "dayag-hacham-data/1.0 (+https://dayag-hacham.pages.dev)"}
 
 
 def log(*a):
@@ -60,6 +61,10 @@ def exists(url: str) -> bool:
         return False
 
 
+def icon_url(param: str, run: datetime, step: int) -> str:
+    return ICON_V1.format(param=param, run=run, step=step)
+
+
 def points():
     return json.loads((ROOT / "data/wind-points.json").read_text(encoding="utf8"))
 
@@ -67,9 +72,42 @@ def points():
 _index_cache: dict[tuple, list[int]] = {}
 
 
+def _icon_cells(gid, pts) -> list[int]:
+    """Nearest cell of ICON's native (triangle) grid for every point. The cell centres come from the
+    CLAT / CLON files DWD publishes next to the data; the grid's id must match, so a new grid never
+    gets old coordinates."""
+    uuid = eccodes.codes_get(gid, "uuidOfHGrid")
+    key = ("icon", uuid)
+    if key in _index_cache:
+        return _index_cache[key]
+    run = datetime.strptime(f"{eccodes.codes_get(gid, 'dataDate')}{eccodes.codes_get(gid, 'dataTime'):04d}",
+                            "%Y%m%d%H%M").replace(tzinfo=timezone.utc)
+    coords = {}
+    for name in ("CLAT", "CLON"):
+        g = eccodes.codes_new_from_message(get(icon_url(name, run, 0)))
+        try:
+            if eccodes.codes_get(g, "uuidOfHGrid") != uuid:
+                raise RuntimeError(f"{name} is for another grid")
+            coords[name] = np.asarray(eccodes.codes_get_values(g))
+        finally:
+            eccodes.codes_release(g)
+    lat, lon = coords["CLAT"], coords["CLON"]
+    idx = []
+    for p in pts:
+        d2 = (lat - p["lat"]) ** 2 + ((lon - p["lon"]) * np.cos(np.radians(p["lat"]))) ** 2
+        n = int(np.argmin(d2))
+        if d2[n] > 0.1 ** 2:  # nearest centre further than ~11 km: the point is outside the model area
+            raise RuntimeError(f"{p['id']} outside the ICON-EU grid")
+        idx.append(n)
+    _index_cache[key] = idx
+    return idx
+
+
 def grid_index(gid, pts) -> list[int]:
-    """Flat index of the nearest grid cell for every point, for any regular lat/lon GRIB grid.
-    Computed once per grid geometry (much faster than eccodes' find_nearest per value)."""
+    """Flat index of the nearest grid cell for every point, for a regular lat/lon GRIB grid or ICON's
+    native grid. Computed once per grid geometry (much faster than eccodes' find_nearest per value)."""
+    if eccodes.codes_get(gid, "gridType") == "unstructured_grid":
+        return _icon_cells(gid, pts)
     k = {n: eccodes.codes_get(gid, n) for n in (
         "Ni", "Nj", "latitudeOfFirstGridPointInDegrees", "longitudeOfFirstGridPointInDegrees",
         "iDirectionIncrementInDegrees", "jDirectionIncrementInDegrees", "iScansNegatively", "jScansPositively")}
@@ -117,14 +155,13 @@ def icon(pts):
         base = (now - timedelta(hours=back)).replace(minute=0, second=0, microsecond=0)
         base -= timedelta(hours=base.hour % 3)
         stamp = base.strftime("%Y%m%d%H")
-        folder = ICON_BASE.format(run=base.hour)
-        if not exists(folder + ICON_FILE.format(stamp=stamp, step=ICON_STEPS[-1])):
+        if not exists(icon_url("VMAX_10M", base, ICON_STEPS[-1])):
             continue
         log(f"ICON-EU run {stamp}")
+        sample(get(icon_url("VMAX_10M", base, ICON_STEPS[0])), pts)  # build the grid index once, not in 8 threads
 
         def one(step):
-            raw = bz2.decompress(get(folder + ICON_FILE.format(stamp=stamp, step=step)))
-            return sample(raw, pts)
+            return sample(get(icon_url("VMAX_10M", base, step)), pts)
 
         with ThreadPoolExecutor(8) as ex:
             rows = list(ex.map(one, ICON_STEPS))
