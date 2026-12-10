@@ -10,6 +10,7 @@
 | `accuracy.json` | בדיקה יומית: התחזית מול המדידות בתחנות | MET Norway (CC BY 4.0), השירות המטאורולוגי |
 | `sources.json` | מעקב אחרי שינויים במקורות הרשמיים | — |
 | `marine.json` | גלים וטמפרטורת מים | E.U. Copernicus Marine Service Information |
+| `weather.json` | תחזית מזג אוויר לכל חוף (טמפרטורה, רוח, לחץ, עננות, גשם), מתעדכנת פעם בשעה | MET Norway (CC BY 4.0) |
 | `gusts.json` | משבי רוח לכל חוף, 7 ימים | Deutscher Wetterdienst (ICON-EU), ECMWF (CC BY 4.0) |
 | `status.json` | מצב כל מקור: מתי הצליח לאחרונה ומה השגיאה | — |
 

@@ -12,6 +12,7 @@ const ALERT_HOURS = 6;
 const now = new Date();
 
 const SOURCES = {
+  weather: { label: "תחזית מזג אוויר לכל חוף (MET Norway)", file: "weather.json" },
   gusts: { label: "משבי רוח (ICON-EU / ECMWF)", file: "gusts.json" },
   pressure: { label: "היסטוריית לחץ ברומטרי, 18 שעות (ICON-EU)", file: "pressure.json" },
   longrange: { label: "תחזית רחוקה, ימים 7-15 (ECMWF)", file: "longrange.json" },

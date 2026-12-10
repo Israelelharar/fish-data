@@ -1,5 +1,6 @@
 # Public data for the "דייג חכם" app. Process once, serve to everyone (free: public repo + GitHub Pages).
 #   rules.json     fishing rules with dates (the app picks up new seasons without an update)
+#   weather.json   weather forecast per beach from MET Norway (one fetch an hour for every user, as MET asks)
 #   gusts.json     wind gusts: DWD ICON-EU (primary) + ECMWF open data (backup / extension)
 #   pressure.json  sea-level pressure over the past 18 h (ICON-EU), for the app's pressure trend
 #   marine.json    waves / sea temperature from Copernicus Marine
@@ -59,6 +60,12 @@ jobs:
           COP_USER: ${{ secrets.COPERNICUS_USER }}
           COP_PASS: ${{ secrets.COPERNICUS_PASSWORD }}
         run: if [ -n "$COP_USER" ] && [ -n "$COP_PASS" ]; then echo "on=true" >> "$GITHUB_OUTPUT"; else echo "on=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Weather forecast per beach (MET Norway)
+        id: weather
+        continue-on-error: true
+        timeout-minutes: 10
+        run: node scripts/metno.mjs tmp/weather.json site/weather.json 2> >(tee tmp/weather.err >&2) && mv tmp/weather.json site/weather.json && rm -f tmp/weather.err
 
       - name: Wind gusts (ICON-EU, backup ECMWF)
         id: gusts
@@ -134,6 +141,7 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
+          OUT_WEATHER: ${{ steps.weather.outcome }}
           OUT_GUSTS: ${{ steps.gusts.outcome }}
           OUT_PRESSURE: ${{ steps.pressure.outcome }}
           OUT_MARINE: ${{ steps.marine.outcome }}
