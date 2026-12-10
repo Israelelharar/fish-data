@@ -1,6 +1,7 @@
 # Public data for the "דייג חכם" app. Process once, serve to everyone (free: public repo + GitHub Pages).
 #   rules.json     fishing rules with dates (the app picks up new seasons without an update)
 #   weather.json   weather forecast per beach from MET Norway (one fetch an hour for every user, as MET asks)
+#   weather-v2.json the same, compact (whole-number changes, shared time axis): what the app downloads
 #   gusts.json     wind gusts: DWD ICON-EU (primary) + ECMWF open data (backup / extension)
 #   pressure.json  sea-level pressure over the past 18 h (ICON-EU), for the app's pressure trend
 #   marine.json    waves / sea temperature from Copernicus Marine
@@ -67,6 +68,13 @@ jobs:
         continue-on-error: true
         timeout-minutes: 10
         run: node scripts/metno.mjs tmp/weather.json site/weather.json 2> >(tee tmp/weather.err >&2) && mv tmp/weather.json site/weather.json && rm -f tmp/weather.err
+
+      # Same weather, smaller download and much less to read on the phone. Made from whatever weather.json is live;
+      # checks itself and writes nothing unless it decodes exactly. weather.json stays published.
+      - name: Compact copy of the weather (weather-v2.json)
+        continue-on-error: true
+        timeout-minutes: 2
+        run: test -f site/weather.json && node scripts/weather_compact.mjs site/weather.json site/weather-v2.json
 
       - name: Wind gusts (ICON-EU, backup ECMWF)
         id: gusts
